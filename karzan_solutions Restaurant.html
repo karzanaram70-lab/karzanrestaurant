@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KarZaN Solutions - مێنوی دیجیتاڵی و چێشتخانە</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Kurdish/Arabic Modern Font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&display=swap');
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-gray-100 antialiased selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- Sticky Responsive Navbar -->
+    <nav class="bg-slate-900/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 md:h-20 items-center gap-2">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 font-extrabold text-base sm:text-xl md:text-2xl tracking-wide truncate">
+                    <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 flex items-center justify-center font-black text-sm sm:text-base shadow-md">
+                        K
+                    </span>
+                    <div>
+                        <span class="text-white">KarZaN</span> <span class="text-amber-400">Solutions</span>
+                    </div>
+                </a>
+                
+                <!-- Navigation Links (Desktop) -->
+                <div class="hidden md:flex items-center space-x-8 space-x-reverse text-sm font-semibold">
+                    <a href="#menu" class="text-gray-300 hover:text-amber-400 transition">مێنوی خواردن</a>
+                    <a href="#booking" class="text-gray-300 hover:text-amber-400 transition">حجزکردنی مێز</a>
+                    <a href="#about" class="text-gray-300 hover:text-amber-400 transition">دەربارە</a>
+                </div>
+
+                <!-- Cart Button with Live Badge -->
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleCart()" aria-label="سەبەتەی داواکاری" class="relative bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 transition shadow-lg shadow-amber-500/20">
+                        <i class="fa-solid fa-bag-shopping text-sm sm:text-base"></i>
+                        <span>سەبەتە</span>
+                        <span id="cart-count" class="bg-slate-950 text-amber-400 text-xs font-black px-2 py-0.5 rounded-full min-w-[22px] text-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative py-16 md:py-24 px-4 text-center overflow-hidden border-b border-slate-800">
+        <!-- Background Image with Fallback -->
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80" 
+             onerror="this.src='https://placehold.co/1400x800/0f172a/fbbf24?text=KarZaN+Restaurant'"
+             alt="چێشتخانەی نموونەیی" 
+             class="absolute inset-0 w-full h-full object-cover opacity-20">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/85 to-slate-900/70"></div>
+        
+        <div class="relative max-w-3xl mx-auto z-10">
+            <span class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-5 shadow-sm">
+                <i class="fa-solid fa-qrcode"></i> مێنوی دیجیتاڵی و داواکاری ئۆنلاین
+            </span>
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-black mb-5 leading-tight text-white">
+                تامی ڕەسەن و خزمەتگوزاری مۆدێرن لە <span class="text-amber-400">چێشتخانەی نموونەیی</span>
+            </h1>
+            <p class="text-gray-300 text-sm sm:text-lg mb-9 max-w-xl mx-auto leading-relaxed">
+                خواردنە دڵخوازەکانت بە وێنە و نرخەوە ببینە، لەسەر مێزەکەت یان بۆ گەیاندن (Delivery) بە یەک کلیک داوای بکە.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 sm:gap-4">
+                <a href="#menu" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 sm:px-8 py-3.5 rounded-xl transition shadow-lg shadow-amber-500/20 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-utensils"></i> بینینی مێنو
+                </a>
+                <a href="#booking" class="bg-slate-800/90 hover:bg-slate-700 text-white border border-slate-700 font-bold px-6 sm:px-8 py-3.5 rounded-xl transition text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-check text-amber-400"></i> حجزکردنی مێز
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Interactive Menu Section -->
+    <section id="menu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="text-center mb-10">
+            <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">هەڵبژاردنی خواردن</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-white mt-1 mb-2">مێنوی خواردن و خواردنەوەکان</h2>
+            <p class="text-gray-400 text-xs sm:text-sm">بەشێک هەڵبژێرە بۆ فلتەرکردنی خواردنەکان</p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex overflow-x-auto no-scrollbar justify-start sm:justify-center gap-2.5 pb-4 mb-8">
+            <button onclick="filterMenu('all', this)" class="cat-btn bg-amber-500 text-slate-950 font-bold px-5 py-2.5 rounded-full text-xs sm:text-sm whitespace-nowrap transition shadow-md">هەمووی</button>
+            <button onclick="filterMenu('main', this)" class="cat-btn bg-slate-900 text-gray-300 border border-slate-800 hover:border-amber-500/60 font-bold px-5 py-2.5 rounded-full text-xs sm:text-sm whitespace-nowrap transition">خواردنی سەرەکی</button>
+            <button onclick="filterMenu('fastfood', this)" class="cat-btn bg-slate-900 text-gray-300 border border-slate-800 hover:border-amber-500/60 font-bold px-5 py-2.5 rounded-full text-xs sm:text-sm whitespace-nowrap transition">فاستفود</button>
+            <button onclick="filterMenu('drinks', this)" class="cat-btn bg-slate-900 text-gray-300 border border-slate-800 hover:border-amber-500/60 font-bold px-5 py-2.5 rounded-full text-xs sm:text-sm whitespace-nowrap transition">خواردنەوەکان</button>
+            <button onclick="filterMenu('dessert', this)" class="cat-btn bg-slate-900 text-gray-300 border border-slate-800 hover:border-amber-500/60 font-bold px-5 py-2.5 rounded-full text-xs sm:text-sm whitespace-nowrap transition">شیرینی</button>
+        </div>
+
+        <!-- Menu Items Grid (6 Cards) -->
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            
+            <!-- Card 1: Main Dish -->
+            <div class="menu-item bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-amber-500/50 transition-all duration-300 flex flex-col shadow-lg" data-category="main">
+                <div class="relative h-52 bg-slate-800">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" 
+                         onerror="this.src='https://placehold.co/600x400/1e293b/fbbf24?text=Kebab'"
+                         alt="کەبابی تایبەتی سەر خەڵوز" 
+                         class="w-full h-full object-cover">
+                    <span class="absolute top-3 right-3 bg-amber-500 text-slate-950 text-xs font-black px-3 py-1 rounded-full shadow">پڕفرۆشترین</span>
+                </div>
+                <div class="p-5 flex-1 flex flex-col">
+                    <div class="flex justify-between items-start gap-2 mb-2">
+                        <h3 class="text-lg font-bold text-white">کەبابی تایبەتی سەر خەڵوز</h3>
+                        <span class="text-amber-400 font-black text-base whitespace-nowrap">١٢,٠٠٠ د.ع</span>
+                    </div>
+                    <p class="text-gray-400 text-xs mb-5 leading-relaxed">گۆشتی بەرخی تازە لەگەڵ تەماتە و بیبەری برژاو، سەموونی گەرم و زەڵاتەی تایبەت.</p>
+                    <button onclick="addToCart('کەبابی تایبەتی سەر خەڵوز', 12000)" class="mt-auto w-full bg-slate-800 hover:bg-amber-500 hover:text-slate-950 active:scale-[0.98] text-white font-bold py-3 rounded-xl transition text-xs sm:text-sm flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> زیادکردن بۆ سەبەتە
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 2: Fast Food -->
+            <div class="menu-item bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-amber-500/50 transition-all duration-300 flex flex-col shadow-lg" data-category="fastfood">
+                <div class="relative h-52 bg-slate-800">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" 
+                         onerror="this.src='https://placehold.co/600x400/1e293b/fbbf24?text=Cheese+Burger'"
+                         alt="دەبڵ چيز بەرگری تایبەت" 
+                         class="w-full h-full object-cover">
+                </div>
+                <div class="p-5 flex-1 flex flex-col">
+                    <div class="flex justify-between items-start gap-2 mb-2">
+                        <h3 class="text-lg font-bold text-white">دەبڵ چيز بەرگری تایبەت</h3>
+                        <span class="text-amber-400 font-black text-base whitespace-nowrap">٨,٥٠٠ د.ع</span>
+                    </div>
+                    <p class="text-gray-400 text-xs mb-5 leading-relaxed">دوو پارچە گۆشتی برژاو، پەنیری چیدەر، سۆسی تایبەتی چێشتخانە لەگەڵ پەتاتەی سوورەوەکراو.</p>
+                    <button onclick="addToCart('دەبڵ چيز بەرگری تایبەت', 8500)" class="mt-auto w-full bg-slate-800 hover:bg-amber-500 hover:text-slate-950 active:scale-[0.98] text-white font-bold py-3 rounded-xl transition text-xs sm:text-sm flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> زیادکردن بۆ سەبەتە
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 3: Fast Food -->
+            <div class="menu-item bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-amber-500/50 transition-all duration-300 flex flex-col shadow-lg" data-category="fastfood">
+                <div class="relative h-52 bg-slate-800">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" 
+                         onerror="this.src='https://placehold.co/600x400/1e293b/fbbf24?text=Pizza'"
+                         alt="پیتزای تێکەڵ (قەبارەی گەورە)" 
+                         class="w-full h-full object-cover">
+                    <span class="absolute top-3 right-3 bg-emerald-500 text-slate-950 text-xs font-black px-3 py-1 rounded-full shadow">نوێ</span>
+                </div>
+                <div class="p-5 flex-1 flex flex-col">
+                    <div class="flex justify-between items-start gap-2 mb-2">
+                        <h3 class="text-lg font-bold text-white">پیتزای تێکەڵ (قەبارەی گەورە)</h3>
+                        <span class="text-amber-400 font-black text-base whitespace-nowrap">١٤,٠٠٠ د.ع</span>
+                    </div>
+                    <p class="text-gray-400 text-xs mb-5 leading-relaxed">پەنیری مۆزارێلا، گۆشت، قارچک، زەیتوون و بیبەری شیرین بە هەویری تەنک و تازە.</p>
+                    <button onclick="addToCart('پیتزای تێکەڵ (قەبارەی گەورە)', 14000)" class="mt-auto w-full bg-slate-800 hover:bg-amber-500 hover:text-slate-950 active:scale-[0.98] text-white font-bold py-3 rounded-xl transition text-xs sm:text-sm flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> زیادکردن بۆ سەبەتە
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 4: Main Dish -->
+            <div class="menu-item bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-amber-500/50 transition-all duration-300 flex flex-col shadow-lg" data-category="main">
+                <div class="relative h-52 bg-slate-800">
+                    <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80" 
+                         onerror="this.src='https://placehold.co/600x400/1e293b/fbbf24?text=Grilled+Chicken'"
+                         alt="نیو مریشکی برژاو لەگەڵ برنج" 
+                         class="w-full h-full object-cover">
+                </div>
+                <div class="p-5 flex-1 flex flex-col">
+                    <div class="flex justify-between items-start gap-2 mb-2">
+                        <h3 class="text-lg font-bold text-white">نیو مریشکی برژاو لەگەڵ برنج</h3>
+                        <span class="text-amber-400 font-black text-base whitespace-nowrap">١٠,٠٠٠ د.ع</span>
+                    </div>
+                    <p class="text-gray-400 text-xs mb-5 leading-relaxed">مریشکی برژاو بە بەهاراتی تایبەت لەگەڵ برنجی کوردی، شلە و زەڵاتەی تازە.</p>
+                    <button onclick="addToCart('نیو مریشکی برژاو لەگەڵ برنج', 10000)" class="mt-auto w-full bg-slate-800 hover:bg-amber-500 hover:text-slate-950 active:scale-[0.98] text-white font-bold py-3 rounded-xl transition text-xs sm:text-sm flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> زیادکردن بۆ سەبەتە
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 5: Drinks -->
+            <div class="menu-item bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-amber-500/50 transition-all duration-300 flex flex-col shadow-lg" data-category="drinks">
+                <div class="relative h-52 bg-slate-800">
+                    <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" 
+                         onerror="this.src='https://placehold.co/600x400/1e293b/fbbf24?text=Mojito'"
+                         alt="مۆهیتۆی لیمۆ و نەعنا" 
+                         class="w-full h-full object-cover">
+                </div>
+                <div class="p-5 flex-1 flex flex-col">
+                    <div class="flex justify-between items-start gap-2 mb-2">
+                        <h3 class="text-lg font-bold text-white">مۆهیتۆی لیمۆ و نەعنا</h3>
+                        <span class="text-amber-400 font-black text-base whitespace-nowrap">٤,٠٠٠ د.ع</span>
+                    </div>
+                    <p class="text-gray-400 text-xs mb-5 leading-relaxed">خواردنەوەیەکی فێنک و سروشتی بە لیمۆی تازە و گەڵای نەعنای بۆنخۆش.</p>
+                    <button onclick="addToCart('مۆهیتۆی لیمۆ و نەعنا', 4000)" class="mt-auto w-full bg-slate-800 hover:bg-amber-500 hover:text-slate-950 active:scale-[0.98] text-white font-bold py-3 rounded-xl transition text-xs sm:text-sm flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> زیادکردن بۆ سەبەتە
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 6: Dessert -->
+            <div class="menu-item bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-amber-500/50 transition-all duration-300 flex flex-col shadow-lg" data-category="dessert">
+                <div class="relative h-52 bg-slate-800">
+                    <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=600&q=80" 
+                         onerror="this.src='https://placehold.co/600x400/1e293b/fbbf24?text=Kunafa'"
+                         alt="کونافەی گەرم بە پەنیر و فستق" 
+                         class="w-full h-full object-cover">
+                </div>
+                <div class="p-5 flex-1 flex flex-col">
+                    <div class="flex justify-between items-start gap-2 mb-2">
+                        <h3 class="text-lg font-bold text-white">کونافەی گەرم بە پەنیر و فستق</h3>
+                        <span class="text-amber-400 font-black text-base whitespace-nowrap">٥,٠٠٠ د.ع</span>
+                    </div>
+                    <p class="text-gray-400 text-xs mb-5 leading-relaxed">کونافەی برژاوی گەرم بە پەنیری کشدار و فستقی عەنتابی و شیلەی تایبەت.</p>
+                    <button onclick="addToCart('کونافەی گەرم بە پەنیر و فستق', 5000)" class="mt-auto w-full bg-slate-800 hover:bg-amber-500 hover:text-slate-950 active:scale-[0.98] text-white font-bold py-3 rounded-xl transition text-xs sm:text-sm flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> زیادکردن بۆ سەبەتە
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Interactive Table Booking Section -->
+    <section id="booking" class="bg-slate-900/60 border-t border-b border-slate-800 py-16 px-4">
+        <div class="max-w-2xl mx-auto bg-slate-900 border border-slate-800 p-6 sm:p-10 rounded-2xl shadow-2xl">
+            <div class="text-center mb-8">
+                <span class="inline-block bg-amber-500/10 text-amber-400 text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2">حجزکردنی پێشوەختە</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white">مێزەکەت حجز بکە</h2>
+                <p class="text-gray-400 text-xs sm:text-sm mt-2">بەبێ چاوەڕوانی، مێزێکی تایبەت بۆ خۆت و میوانەکانت دابین بکە</p>
+            </div>
+            
+            <form onsubmit="bookTableWhatsApp(event)" class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="book-name" class="block text-xs font-bold text-gray-300 mb-2">ناوی تەواو</label>
+                        <input type="text" id="book-name" required placeholder="ناوی خۆت بنووسە..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-500 transition">
+                    </div>
+                    <div>
+                        <label for="book-guests" class="block text-xs font-bold text-gray-300 mb-2">ژمارەی کەسەکان</label>
+                        <select id="book-guests" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-amber-500 transition">
+                            <option value="٢ کەس">٢ کەس</option>
+                            <option value="٤ کەس" selected>٤ کەس</option>
+                            <option value="٦ کەس">٦ کەس</option>
+                            <option value="خێزانی (سەروو ٨ کەس)">خێزانی (سەروو ٨ کەس)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="book-date" class="block text-xs font-bold text-gray-300 mb-2">ڕۆژ / بەروار</label>
+                        <input type="date" id="book-date" required class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-amber-500 transition">
+                    </div>
+                    <div>
+                        <label for="book-time" class="block text-xs font-bold text-gray-300 mb-2">کاتژمێر</label>
+                        <input type="time" id="book-time" value="20:00" required class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-amber-500 transition">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-emerald-600/20 flex justify-center items-center gap-2 text-sm">
+                    <i class="fab fa-whatsapp text-lg"></i> ناردنی داواکاری حجز بە واتسئەپ
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about" class="bg-slate-950 py-12 px-4 text-center sm:text-right">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-6">
+            <div>
+                <div class="font-extrabold text-xl flex items-center justify-center sm:justify-start gap-2">
+                    <span class="text-white">KarZaN</span> <span class="text-amber-400">Solutions</span>
+                </div>
+                <p class="text-gray-400 text-xs mt-2 max-w-md leading-relaxed">
+                    بۆ چارەسەرە دیجیتاڵییەکان | دروستکردنی وێبسایت، مێنوی QR و سیستەمی داواکاری ئۆنلاین بۆ چێشتخانە و کافێکان.
+                </p>
+            </div>
+            <div class="flex flex-col items-center sm:items-end gap-2">
+                <a href="https://wa.me/491782239982" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 text-xs font-bold flex items-center gap-1.5 transition">
+                    <i class="fab fa-whatsapp text-base"></i> پەیوەندی ڕاستەوخۆ لە واتسئەپ
+                </a>
+                <div class="text-gray-500 text-xs">
+                    © ٢٠٢٦ KarZaN Solutions. هەموو مافێکی پارێزراوە.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-over Shopping Cart Drawer -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex justify-end transition-opacity">
+        <div class="bg-slate-900 w-full max-w-md h-full p-5 sm:p-6 flex flex-col border-r border-slate-800 shadow-2xl overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-4 mb-4">
+                <h3 class="text-lg font-black text-white flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping text-amber-400"></i> سەبەتەی داواکارییەکانت
+                </h3>
+                <button onclick="toggleCart()" aria-label="داخستن" class="w-8 h-8 rounded-lg bg-slate-800 text-gray-400 hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items Container -->
+            <div id="cart-items" class="flex-1 overflow-y-auto space-y-3 pr-1 min-h-[120px]">
+                <div class="text-center py-10">
+                    <i class="fa-solid fa-basket-shopping text-slate-700 text-4xl mb-3"></i>
+                    <p class="text-gray-400 text-sm">سەبەتەکەت بەتاڵە، خواردن هەڵبژێرە.</p>
+                </div>
+            </div>
+
+            <!-- Cart Summary, Payment Selector & WhatsApp Checkout -->
+            <div class="border-t border-slate-800 pt-4 mt-4 space-y-4">
+                <!-- Location / Table Input -->
+                <div>
+                    <label for="order-location" class="block text-xs font-bold text-gray-300 mb-1.5">ژمارەی مێز یان ناونیشانی گەیاندن (Delivery):</label>
+                    <input type="text" id="order-location" placeholder="بۆ نموونە: مێزی ژمارە ٥ یان گەڕەکی بەختیاری" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-amber-500 transition">
+                </div>
+
+                <!-- Payment Method Selector -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-300 mb-2">شێوازی پارەدان هەڵبژێرە:</label>
+                    <div class="grid grid-cols-2 gap-2" id="payment-options">
+                        <button type="button" onclick="selectPayment('cash', this)" class="pay-btn active-pay bg-amber-500/15 border-2 border-amber-500 text-white p-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition">
+                            <i class="fa-solid fa-money-bill-wave text-emerald-400"></i>
+                            <span>کاش (Cash)</span>
+                        </button>
+                        <button type="button" onclick="selectPayment('fastpay', this)" class="pay-btn bg-slate-950 border border-slate-700 hover:border-slate-500 text-gray-300 p-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition">
+                            <i class="fa-solid fa-mobile-screen-button text-pink-500"></i>
+                            <span>FastPay</span>
+                        </button>
+                        <button type="button" onclick="selectPayment('fib', this)" class="pay-btn bg-slate-950 border border-slate-700 hover:border-slate-500 text-gray-300 p-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition">
+                            <i class="fa-solid fa-building-columns text-cyan-400"></i>
+                            <span>FIB Bank</span>
+                        </button>
+                        <button type="button" onclick="selectPayment('card', this)" class="pay-btn bg-slate-950 border border-slate-700 hover:border-slate-500 text-gray-300 p-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition">
+                            <i class="fa-regular fa-credit-card text-amber-400"></i>
+                            <span>MasterCard / Visa</span>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Payment Details Box -->
+                    <div id="payment-details" class="mt-2.5 bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-gray-300">
+                        <div class="flex items-center gap-2 text-emerald-400 font-semibold">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>پارەدان بە کاش لە کاتی گەیاندن یان لەسەر مێزەکەت.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Total Amount -->
+                <div class="flex justify-between items-center text-base font-black bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+                    <span class="text-gray-300 text-sm">کۆی گشتی:</span>
+                    <span id="cart-total" class="text-amber-400 text-lg">٠ د.ع</span>
+                </div>
+
+                <!-- Submit Order Button -->
+                <button onclick="sendOrderWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-emerald-600/20 flex justify-center items-center gap-2 text-sm">
+                    <i class="fab fa-whatsapp text-lg"></i> ناردنی داواکاری بۆ واتسئەپ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-amber-500 text-slate-950 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-msg">زیادکرا بۆ سەبەتە!</span>
+    </div>
+
+    <!-- Interactive Logic -->
+    <script>
+        // Set default booking date to today
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('book-date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+                dateInput.min = today;
+            }
+        });
+
+        let cart = [];
+        let selectedPayment = 'cash';
+
+        // Generate sleek inline SVG QR Code for Merchant Payment
+        function getMerchantQR(accentColor) {
+            return `
+                <div class="bg-white p-2 rounded-xl shadow-md shrink-0 flex flex-col items-center justify-center">
+                    <svg class="w-20 h-20" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="100" height="100" rx="8" fill="#FFFFFF"/>
+                        <!-- Top-Left Finder -->
+                        <rect x="8" y="8" width="26" height="26" rx="4" stroke="#0F172A" stroke-width="5"/>
+                        <rect x="15" y="15" width="12" height="12" rx="2" fill="${accentColor}"/>
+                        <!-- Top-Right Finder -->
+                        <rect x="66" y="8" width="26" height="26" rx="4" stroke="#0F172A" stroke-width="5"/>
+                        <rect x="73" y="15" width="12" height="12" rx="2" fill="#0F172A"/>
+                        <!-- Bottom-Left Finder -->
+                        <rect x="8" y="66" width="26" height="26" rx="4" stroke="#0F172A" stroke-width="5"/>
+                        <rect x="15" y="73" width="12" height="12" rx="2" fill="#0F172A"/>
+                        <!-- Data Modules -->
+                        <rect x="42" y="10" width="6" height="6" fill="#0F172A"/>
+                        <rect x="52" y="10" width="6" height="14" fill="#0F172A"/>
+                        <rect x="42" y="24" width="6" height="10" fill="${accentColor}"/>
+                        <rect x="10" y="42" width="14" height="6" fill="#0F172A"/>
+                        <rect x="30" y="42" width="8" height="8" fill="${accentColor}"/>
+                        <rect x="44" y="42" width="12" height="12" rx="2" fill="#0F172A"/>
+                        <rect x="62" y="42" width="8" height="6" fill="#0F172A"/>
+                        <rect x="76" y="42" width="14" height="6" fill="${accentColor}"/>
+                        <rect x="10" y="54" width="6" height="6" fill="#0F172A"/>
+                        <rect x="22" y="52" width="12" height="6" fill="#0F172A"/>
+                        <rect x="62" y="54" width="12" height="6" fill="#0F172A"/>
+                        <rect x="80" y="52" width="10" height="10" fill="#0F172A"/>
+                        <rect x="42" y="66" width="6" height="12" fill="#0F172A"/>
+                        <rect x="54" y="66" width="12" height="6" fill="${accentColor}"/>
+                        <rect x="72" y="68" width="8" height="8" fill="#0F172A"/>
+                        <rect x="84" y="66" width="8" height="14" fill="#0F172A"/>
+                        <rect x="42" y="84" width="14" height="8" fill="#0F172A"/>
+                        <rect x="62" y="80" width="6" height="12" fill="${accentColor}"/>
+                        <rect x="74" y="84" width="18" height="8" fill="#0F172A"/>
+                    </svg>
+                    <span class="text-[9px] font-black text-slate-900 mt-1 tracking-tight">SCAN TO PAY</span>
+                </div>
+            `;
+        }
+
+        // Payment Method Configuration
+        const paymentConfig = {
+            cash: {
+                label: 'کاش لە کاتی گەیاندن / سەر مێز',
+                html: `<div class="flex items-center gap-2 text-emerald-400 font-semibold">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>پارەدان بە کاش لە کاتی گەیاندن یان لەسەر مێزەکەت.</span>
+                       </div>`
+            },
+            fastpay: {
+                label: 'FastPay (فاستپەی)',
+                html: `<div class="space-y-3">
+                        <div class="flex items-center gap-3">
+                            ${getMerchantQR('#EC4899')}
+                            <div class="flex-1 space-y-1.5">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-pink-400 font-bold text-[11px]"><i class="fa-solid fa-wallet ml-1"></i> هەژماری FastPay:</span>
+                                    <button type="button" onclick="copyAccount('07501234567')" class="bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 px-2 py-0.5 rounded-md text-[10px] font-bold flex items-center gap-1 transition">
+                                        <i class="fa-regular fa-copy"></i> کۆپی
+                                    </button>
+                                </div>
+                                <div class="font-mono text-xs font-black text-white bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-800 text-center tracking-wider" dir="ltr">0750 123 4567</div>
+                                <p class="text-[10px] text-gray-400 leading-relaxed">کۆدی QR سکان بکە یان پارە بنێرە بۆ ژمارەکە.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="tx-id" class="block text-[11px] font-bold text-pink-300 mb-1">ژمارەی پسوولەی حەواڵە (Transaction ID):</label>
+                            <input type="text" id="tx-id" placeholder="بۆ نموونە: FP-9843210" dir="ltr" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-pink-500 transition text-left font-mono">
+                        </div>
+                       </div>`
+            },
+            fib: {
+                label: 'FIB - First Iraqi Bank (ئێف ئای بی)',
+                html: `<div class="space-y-3">
+                        <div class="flex items-center gap-3">
+                            ${getMerchantQR('#06B6D4')}
+                            <div class="flex-1 space-y-1.5">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-cyan-400 font-bold text-[11px]"><i class="fa-solid fa-building-columns ml-1"></i> هەژماری FIB IBAN:</span>
+                                    <button type="button" onclick="copyAccount('IQ98FIBQ000123456789012')" class="bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 px-2 py-0.5 rounded-md text-[10px] font-bold flex items-center gap-1 transition">
+                                        <i class="fa-regular fa-copy"></i> کۆپی
+                                    </button>
+                                </div>
+                                <div class="font-mono text-[10px] font-black text-white bg-slate-900 px-2 py-1.5 rounded-lg border border-slate-800 text-center tracking-tight" dir="ltr">IQ98 FIBQ 0001 2345 6789 012</div>
+                                <p class="text-[10px] text-gray-400 leading-relaxed">لە ئەپی FIB سکان بکە یان بۆ IBANـەکە بنێرە.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="tx-id" class="block text-[11px] font-bold text-cyan-300 mb-1">ژمارەی پسوولەی حەواڵە (Reference / Tx ID):</label>
+                            <input type="text" id="tx-id" placeholder="بۆ نموونە: FIB-4510928" dir="ltr" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 transition text-left font-mono">
+                        </div>
+                       </div>`
+            },
+            card: {
+                label: 'MasterCard / Visa (کارت)',
+                html: `<div class="space-y-2.5">
+                        <div class="flex items-center justify-between text-amber-400 font-bold text-[11px]">
+                            <span><i class="fa-regular fa-credit-card ml-1"></i> زانیاری کارتی بانکی (یان POS لەسەر مێز)</span>
+                            <span class="flex gap-1.5 text-sm"><i class="fa-brands fa-cc-visa text-blue-400"></i><i class="fa-brands fa-cc-mastercard text-orange-400"></i></span>
+                        </div>
+                        <input type="text" id="card-num" placeholder="ژمارەی کارت: 5392 •••• •••• 8841" dir="ltr" maxlength="19" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-amber-500 font-mono text-left">
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="text" id="card-exp" placeholder="MM/YY (08/29)" dir="ltr" maxlength="5" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-amber-500 font-mono text-center">
+                            <input type="password" id="card-cvv" placeholder="CVV (•••)" dir="ltr" maxlength="4" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-amber-500 font-mono text-center">
+                        </div>
+                        <p class="text-[10px] text-gray-400">تێبینی: دەتوانیت لەسەر مێزەکەشت بە ئامێری POS پارە بدەیت.</p>
+                       </div>`
+            }
+        };
+
+        // Select Payment Method
+        function selectPayment(method, btn) {
+            selectedPayment = method;
+            document.querySelectorAll('.pay-btn').forEach(b => {
+                b.classList.remove('bg-amber-500/15', 'border-2', 'border-amber-500', 'text-white');
+                b.classList.add('bg-slate-950', 'border', 'border-slate-700', 'text-gray-300');
+            });
+            btn.classList.remove('bg-slate-950', 'border', 'border-slate-700', 'text-gray-300');
+            btn.classList.add('bg-amber-500/15', 'border-2', 'border-amber-500', 'text-white');
+
+            const detailsBox = document.getElementById('payment-details');
+            if (detailsBox && paymentConfig[method]) {
+                detailsBox.innerHTML = paymentConfig[method].html;
+            }
+        }
+
+        // Copy Account Number (iFrame-safe fallback using execCommand)
+        function copyAccount(number) {
+            const tempInput = document.createElement('input');
+            tempInput.value = number;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`ژمارەی هەژمار (${number}) کۆپی کرا!`);
+        }
+
+        // Filter menu items by category
+        function filterMenu(category, btn) {
+            document.querySelectorAll('.cat-btn').forEach(b => {
+                b.classList.remove('bg-amber-500', 'text-slate-950', 'shadow-md');
+                b.classList.add('bg-slate-900', 'text-gray-300');
+            });
+            btn.classList.remove('bg-slate-900', 'text-gray-300');
+            btn.classList.add('bg-amber-500', 'text-slate-950', 'shadow-md');
+
+            document.querySelectorAll('.menu-item').forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // Add item to cart
+        function addToCart(name, price) {
+            try {
+                const existing = cart.find(i => i.name === name);
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    cart.push({ name, price, qty: 1 });
+                }
+                updateCartUI();
+                showToast(`"${name}" زیادکرا بۆ سەبەتە`);
+            } catch (err) {
+                console.error('Error adding to cart:', err);
+            }
+        }
+
+        // Increase or decrease item quantity
+        function changeQty(index, delta) {
+            if (cart[index]) {
+                cart[index].qty += delta;
+                if (cart[index].qty <= 0) {
+                    cart.splice(index, 1);
+                }
+                updateCartUI();
+            }
+        }
+
+        // Remove item completely from cart
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        // Update Cart Badge, List, and Total
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const itemsEl = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            countEl.textContent = totalQty;
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fa-solid fa-basket-shopping text-slate-700 text-4xl mb-3"></i>
+                        <p class="text-gray-400 text-sm">سەبەتەکەت بەتاڵە، خواردن هەڵبژێرە.</p>
+                    </div>`;
+                totalEl.textContent = '٠ د.ع';
+                return;
+            }
+
+            let totalAmount = 0;
+            itemsEl.innerHTML = cart.map((item, idx) => {
+                const sub = item.price * item.qty;
+                totalAmount += sub;
+                return `
+                    <div class="bg-slate-950 border border-slate-800 p-3.5 rounded-xl flex justify-between items-center gap-3">
+                        <div class="flex-1">
+                            <div class="text-sm font-bold text-white">${item.name}</div>
+                            <div class="text-xs text-amber-400 font-semibold mt-0.5">${sub.toLocaleString()} د.ع</div>
+                        </div>
+                        <div class="flex items-center gap-2 bg-slate-900 px-2 py-1 rounded-lg border border-slate-800">
+                            <button onclick="changeQty(${idx}, 1)" class="text-amber-400 hover:text-amber-300 px-1.5 font-bold">+</button>
+                            <span class="text-xs font-bold text-white min-w-[16px] text-center">${item.qty}</span>
+                            <button onclick="changeQty(${idx}, -1)" class="text-gray-400 hover:text-white px-1.5 font-bold">-</button>
+                        </div>
+                        <button onclick="removeFromCart(${idx})" aria-label="سڕینەوە" class="text-red-400 hover:text-red-300 p-1.5 transition">
+                            <i class="fa-solid fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = totalAmount.toLocaleString() + ' د.ع';
+        }
+
+        // Toggle Slide-over Cart Modal
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        // Show Custom Toast Message
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2200);
+        }
+
+        // Send Order via WhatsApp
+        function sendOrderWhatsApp() {
+            if (cart.length === 0) {
+                showToast('تکایە سەرەتا خواردنێک بخەرە ناو سەبەتەکە');
+                return;
+            }
+            const loc = document.getElementById('order-location').value.trim() || 'دیاری نەکراوە';
+            const payLabel = paymentConfig[selectedPayment] ? paymentConfig[selectedPayment].label : 'کاش';
+            const txInput = document.getElementById('tx-id');
+            const txId = txInput ? txInput.value.trim() : '';
+
+            let total = 0;
+            let text = "سڵاو، داواکارییەکی نوێم هەیە:\n\n";
+            cart.forEach(item => {
+                const sub = item.price * item.qty;
+                total += sub;
+                text += `• ${item.name} (${item.qty} دانە) = ${sub.toLocaleString()} د.ع\n`;
+            });
+            text += `\nکۆی گشتی: ${total.toLocaleString()} د.ع`;
+            text += `\nشوێن / مێز: ${loc}`;
+            text += `\nشێوازی پارەدان: ${payLabel}`;
+            if (txId) {
+                text += `\nژمارەی پسوولەی حەواڵە (Tx ID): ${txId}`;
+            }
+
+            window.open(`https://wa.me/491782239982?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        // Send Table Booking via WhatsApp
+        function bookTableWhatsApp(e) {
+            e.preventDefault();
+            const name = document.getElementById('book-name').value.trim();
+            const guests = document.getElementById('book-guests').value;
+            const date = document.getElementById('book-date').value;
+            const time = document.getElementById('book-time').value;
+
+            const text = `سڵاو، دەمەوێت مێزێک حجز بکەم:\n• ناو: ${name}\n• ژمارەی کەسەکان: ${guests}\n• بەروار: ${date}\n• کاتژمێر: ${time}`;
+            window.open(`https://wa.me/491782239982?text=${encodeURIComponent(text)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
